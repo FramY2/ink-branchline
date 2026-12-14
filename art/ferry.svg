@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" overflow="hidden">
+  <defs>
+    <linearGradient id="ferry-sky" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#f49468"/><stop offset="1" stop-color="#ffe2a1"/>
+    </linearGradient>
+    <linearGradient id="ferry-sea" x1="0" x2=".1" y1="0" y2="1">
+      <stop stop-color="#499691"/><stop offset=".45" stop-color="#1b7376"/><stop offset="1" stop-color="#104c52"/>
+    </linearGradient>
+    <linearGradient id="ferry-hull" x1="0" x2="1" y1=".9" y2=".2">
+      <stop stop-color="#0b3138"/><stop offset=".75" stop-color="#164e54"/><stop offset="1" stop-color="#206066"/>
+    </linearGradient>
+    <pattern id="ferry-ink" patternUnits="userSpaceOnUse" width="11" height="9">
+      <circle cx="2" cy="2" r=".55" fill="#192d30"/><circle cx="8" cy="5.5" r=".75" fill="#fff4d1"/>
+    </pattern>
+    <pattern id="ferry-hatch" patternUnits="userSpaceOnUse" width="8" height="4">
+      <path d="M1 4L4 0M5 4L8 0" fill="none" stroke="#fff4d1" stroke-width="1.2"/>
+    </pattern>
+    <g id="ferry-cedar" fill="#145654">
+      <path d="M0 0C11 12 14 29 11 44L4 49 2 65H-2L-3 49C-13 47-13 37-11 25-9 13-6 7 0 0Z"/>
+    </g>
+    <g id="ferry-villa">
+      <path d="M0 0H44V40H0Z" fill="#fbe1b1"/>
+      <path d="M0 0L-16 7V42L0 40Z" fill="#b55b40"/>
+      <path d="M-19 8L1-6H35L48 1H1Z" fill="#d34932"/>
+      <path d="M6 9h6v9H6ZM19 9h6v9h-6ZM32 9h6v9h-6ZM18 27h8v13h-8Z" fill="#2c5e5c"/>
+    </g>
+    <g id="ferry-bird" fill="#16383b">
+      <path d="M0 0Q15-9 28 1 36-16 57-15 40-12 30 9 17-2 0 0Z"/>
+    </g>
+    <g id="ferry-lifeboat">
+      <path d="M7 17L10 2Q18-8 26-2L84-1Q94-7 99 4L102 16" stroke="#143b3c" stroke-width="3.5" fill="none"/>
+      <path d="M5 11Q16 3 35 4L78 3Q100 4 106 11Z" fill="#f8c857"/>
+      <path d="M0 11H110Q105 25 91 27L23 26Q8 25 0 11Z" fill="#e05235"/>
+      <path d="M4 17L106 17Q99 27 89 27L23 26Q12 25 4 17Z" fill="#ac3726"/>
+      <path d="M10 15H100" stroke="#f8c857" stroke-width="3"/>
+      <path d="M23 3V24M87 3V24" stroke="#183d3e" stroke-width="3"/>
+    </g>
+    <g id="ferry-hole">
+      <circle r="7" fill="#102f35"/><circle cx="-1" cy="-1" r="4.3" fill="#28656b"/>
+      <path d="M-4 0L0-4H3L-2 1Z" fill="#8fb9ad"/>
+    </g>
+    <g id="ferry-ring">
+      <circle r="10" stroke="#d8492e" stroke-width="5.7" fill="#f7eed3"/>
+      <path d="M0-12V-7M0 7V12M-12 0H-7M7 0H12" stroke="#f7eed3" stroke-width="4"/>
+      <circle r="6" fill="#2a6869"/>
+    </g>
+  </defs>
+
+  <path d="M0 0H1000V328H0Z" fill="url(#ferry-sky)"/>
+  <circle cx="759" cy="128" r="86" fill="#ffdb72"/>
+  <g id="ferry-clouds" fill="#f7eed3">
+    <path d="M-100 71H-2Q9 60 31 60C49 34 88 34 108 53 131 51 142 58 148 63L209 69 228 74H-100Z"/>
+    <path d="M196 93H50L76 90 161 89ZM589 58H662C669 50 679 47 695 46 710 22 747 24 763 41 782 39 798 45 804 53L885 59H589Z"/>
+    <path d="M812 105H858Q874 92 905 94C927 71 957 74 971 81 992 63 1022 60 1044 76Q1077 74 1096 91L1112 104H812Z"/>
+    <path d="M668 154H870L827 158H691ZM267 24h87l-20 4h-43Z" opacity=".82"/>
+  </g>
+  <g id="ferry-coast">
+    <path d="M-40 121L73 146 117 131 160 147 188 142 243 172 295 165 368 206 406 202 505 233 569 229 655 240 720 222 776 225 834 203 899 198 935 172 1010 154V298H-40Z" fill="#cf7857"/>
+    <path d="M-37 136L99 168 190 185 265 207 312 198 395 222 506 231 640 256 762 240 808 219 872 225 918 195 1028 177V294H-37Z" fill="#a45745"/>
+    <path d="M-47 156L13 127 96 138 146 155 167 178 219 180 272 213 303 228 388 235 446 261 670 267 794 250 855 226 907 228 963 204 1013 190V324H-47Z" fill="#855043"/>
+    <path d="M-44 172L39 139 98 154 118 158 150 188 211 190 246 221 313 234 336 257 381 261 410 292H-44Z" fill="#285854"/>
+    <g opacity=".95">
+      <use href="#ferry-cedar" transform="translate(66 97) scale(.8)"/>
+      <use href="#ferry-cedar" transform="translate(76 109) scale(.71)"/>
+      <use href="#ferry-cedar" transform="translate(134 123) scale(.68)"/>
+      <use href="#ferry-cedar" transform="translate(143 135) scale(.62)"/>
+      <use href="#ferry-cedar" transform="translate(179 145) scale(.55)"/>
+      <use href="#ferry-villa" transform="translate(48 138) scale(.8)"/>
+      <use href="#ferry-villa" transform="translate(93 129) scale(.74)"/>
+      <use href="#ferry-villa" transform="translate(155 165) scale(.67)"/>
+      <use href="#ferry-villa" transform="translate(195 181) scale(.55)"/>
+      <use href="#ferry-villa" transform="translate(237 204) scale(.56)"/>
+      <use href="#ferry-villa" transform="translate(262 214) scale(.49)"/>
+    </g>
+    <path d="M-10 109L41 136 62 174 104 167 119 188 166 173 206 206 241 212 277 248 325 258 348 305H-10Z" fill="#1e504e"/>
+    <use href="#ferry-cedar" transform="translate(6 89) scale(1.16)"/>
+    <use href="#ferry-cedar" transform="translate(39 111) scale(.97)"/>
+    <use href="#ferry-cedar" transform="translate(157 145) scale(.88)"/>
+    <use href="#ferry-cedar" transform="translate(220 162) scale(.83)"/>
+    <use href="#ferry-villa" transform="translate(9 150) scale(.95)"/>
+    <use href="#ferry-villa" transform="translate(121 158) scale(.88)"/>
+    <use href="#ferry-villa" transform="translate(184 193) scale(.75)"/>
+    <use href="#ferry-villa" transform="translate(68 171) scale(.96)"/>
+    <path d="M-20 177L30 194 74 197 99 185 116 188 146 209 199 214 223 239 254 246 272 289H-20Z" fill="#164548"/>
+    <path d="M0 208L42 212 58 230 41 218 4 228ZM93 228L124 208 173 223 146 227 131 239ZM21 250L48 247 97 254 169 250 146 271 53 289Z" fill="#82604c"/>
+    <path d="M0 221L41 217 82 245 50 241 63 269 0 262ZM114 233L129 223 168 230 138 255Z" fill="#b66a47"/>
+    <path d="M0 240L35 225 59 258 107 279 0 283ZM137 243L172 235 145 258 181 264H84Z" fill="url(#ferry-hatch)" opacity=".55"/>
+    <path d="M753 271L810 247 847 252 877 222 921 220 971 213 1012 194V296Z" fill="#1d5b5a"/>
+    <path d="M850 257L891 222 919 224 952 205 1000 195V261Z" fill="#174646"/>
+    <path d="M829 272L885 244 905 241 929 230 943 220 970 225 986 241 1015 244V273Z" fill="#a65c44"/>
+    <path d="M801 275L881 250 895 252 924 240 909 252 957 240 1005 247V272Z" fill="#173e40"/>
+    <path d="M884 250L901 240 890 257 933 242 911 264 861 270Z" fill="#e29563"/>
+    <path d="M911 248L971 226 1004 246 1008 258 972 242 927 263Z" fill="url(#ferry-hatch)" opacity=".52"/>
+    <g id="ferry-lighthouse">
+      <path d="M912 230L921 156H944L952 230Z" fill="#f9edce"/>
+      <path d="M931 156H944L952 230H931Z" fill="#c59268"/>
+      <path d="M918 176H946L948 193H916Z" fill="#e05235"/>
+      <path d="M920 156H944L943 162H921Z" fill="#183c3c"/>
+      <path d="M918 151H946L943 134H921Z" fill="#102f35"/>
+      <path d="M923 138H940V148H923Z" fill="#fbd86e"/>
+      <path d="M932 134V150M920 126L918 152M946 130V151" stroke="#163738" stroke-width="2"/>
+      <path d="M914 134L931 124 949 134ZM913 150H950V156H913ZM923 164H927V172H923ZM920 202H924V210H920ZM925 214H932V230H925Z" fill="#102f35"/>
+      <path d="M931 126V117M915 150V143H948V150" stroke="#102f35" stroke-width="2" fill="none"/>
+      <path d="M940 230V211H970V232Z" fill="#f7eed3"/>
+      <path d="M936 211L944 203H964L974 211Z" fill="#e05235"/>
+      <path d="M951 216h7v15h-7z" fill="#173e40"/>
+    </g>
+  </g>
+  <g id="ferry-birds">
+    <use href="#ferry-bird" transform="translate(199 89) rotate(-8) scale(.93)"/>
+    <use href="#ferry-bird" transform="translate(254 108) rotate(13) scale(.67)"/>
+    <use href="#ferry-bird" transform="translate(303 56) rotate(4) scale(.63)"/>
+    <use href="#ferry-bird" transform="translate(796 112) rotate(6) scale(.76)"/>
+    <use href="#ferry-bird" transform="translate(845 131) rotate(8) scale(.53)"/>
+  </g>
+
+  <path d="M-40 267H1040V570H-40Z" fill="url(#ferry-sea)"/>
+  <g id="ferry-water">
+    <path d="M-110 282L86 273 228 278 142 283 130 289 12 286ZM675 268L1060 271 879 275 968 281 688 281Z" fill="#87bab0"/>
+    <path d="M68 285L123 282 102 287 168 290 49 292 69 289 4 289ZM793 283L981 285 918 289 1035 294 882 293 912 298 784 300Z" fill="#f5c27c"/>
+    <path d="M-83 313L-20 303 90 312 205 310 153 319 20 314-17 320ZM840 310L925 300 1067 304V316L979 310 946 319 867 316ZM809 344L933 330 1050 337 911 349 894 362 828 356Z" fill="#196165"/>
+    <path d="M-58 332L43 319 69 326 130 324 110 334 33 332 13 337ZM874 320L907 315 999 322 1073 320 1013 329 953 323ZM797 366L883 350 920 356 975 354 943 369 902 363 856 375Z" fill="#7fb6a8"/>
+    <path d="M746 396L912 380 896 390 1027 374 1082 380 1092 396 1000 411 854 397 830 408ZM895 433L968 420 1064 434 959 441 924 431 892 439Z" fill="#348789"/>
+    <path d="M917 365L950 362 1005 365 1038 361 1032 374 967 369ZM833 382L884 378 867 384 891 385 815 392ZM919 403L958 400 937 406 981 405 990 410 888 413ZM762 431L824 422 880 426 843 432 867 435 772 440Z" fill="#edb45f"/>
+  </g>
+
+  <g id="ferry-vehicle">
+    <g id="ferry-rig" fill="none" stroke="#153c3f">
+      <path d="M149 283L271 135 464 211M270 137L547 112 795 279M401 192L545 105 869 268M99 313L270 136" stroke-width="2.1"/>
+      <path d="M271 213V125M547 174V69" stroke-width="5"/>
+      <path d="M247 152H294M513 113H595M527 98H570" stroke-width="4.5"/>
+      <path d="M238 196L271 153 308 199M491 182L548 114 602 182" stroke-width="3"/>
+      <path d="M547 89L532 114M558 97L547 114M586 113L546 153" stroke-width="2"/>
+      <path d="M859 277V223M842 230H872" stroke-width="3"/>
+    </g>
+    <path d="M544 69L495 77 506 83 495 92 544 88Z" fill="#db422b"/>
+    <path d="M544 69L539 70V88H544Z" fill="#f7eed3"/>
+    <circle cx="547" cy="68" r="4.5" fill="#143a3d"/>
+    <path d="M269 125L239 134 268 141ZM856 223L837 227 856 232Z" fill="#f7eed3"/>
+    <g id="ferry-funnel">
+      <path d="M328 209L305 122Q341 109 389 116L411 205Z" fill="#d8452b"/>
+      <path d="M305 122Q341 109 389 116L395 135Q345 128 311 141Z" fill="#102f35"/>
+      <path d="M310 141Q355 131 396 135L401 151Q349 146 314 155Z" fill="#f7eed3"/>
+      <path d="M305 122Q316 116 329 116L353 206 329 207Z" fill="#0c333a" opacity=".28"/>
+      <path d="M386 122L405 196" stroke="#fff0c8" stroke-opacity=".44" stroke-width="4"/>
+      <path d="M340 184L321 119M327 134L349 134M349 158H390M348 162H393" fill="none" stroke="#942f25" stroke-width="1.5" opacity=".57"/>
+    </g>
+    <path d="M440 197V151H457L477 182 512 174 507 159 521 155 556 168V201Z" fill="#213f40"/>
+    <path d="M451 191L456 163H469L477 177 493 179V192Z" fill="#f7eed3"/>
+    <path d="M472 168L554 161H653L681 206 657 232H473Z" fill="#f9edce"/>
+    <path d="M477 173L635 167 653 171 660 189 478 191Z" fill="#10363c"/>
+    <path d="M477 174L551 170 539 179 477 185ZM584 170L623 170 643 184 615 184Z" fill="#427981"/>
+    <path d="M479 167L517 164V154H643V168" stroke="#173b3e" stroke-width="2.8" fill="none"/>
+    <path d="M507 168V189M536 166V192M567 167V190M598 166L600 191M626 165L630 189M645 167L650 191" stroke="#f7eed3" stroke-width="4"/>
+    <path d="M460 164L645 157 665 164 636 168 460 172Z" fill="#123a3f"/>
+    <path d="M460 172L551 169 469 192H458Z" fill="#86503b" opacity=".26"/>
+    <path d="M223 226L219 207 468 190 667 185 701 238 165 260 155 242Z" fill="#fff3d4"/>
+    <path d="M216 205L465 188 668 183 682 191 468 196 215 212Z" fill="#e05235"/>
+    <path d="M214 212L468 196 682 191 686 198 466 203 214 219Z" fill="#173638"/>
+    <path d="M232 216L443 201 457 227 222 241Z" fill="#c1b494"/>
+    <path d="M481 205L668 200 681 222 480 228Z" fill="#102f35"/>
+    <path d="M519 205L536 205 517 227H498ZM583 204H610L593 224H568ZM655 203L660 202 671 221 660 221Z" fill="#45767b"/>
+    <path d="M499 198V231M532 197V231M563 197V231M598 197V230M631 197V232M655 196L659 230" stroke="#f7eed3" stroke-width="6"/>
+    <path d="M429 229V207M419 208L401 206 356 216 311 219 297 226 260 223H224" stroke="#174143" stroke-width="4" fill="none"/>
+    <path d="M142 235L468 218 688 216 724 263 121 286Z" fill="#f7eed3"/>
+    <path d="M134 236L472 215 687 212 703 218 491 223 134 242Z" fill="#173b3d"/>
+    <path d="M140 242L495 223 477 231 153 253Z" fill="#cfba93"/>
+    <path d="M143 246L516 229 696 223 711 246 493 259 144 274Z" fill="#16434b"/>
+    <path d="M161 244V274M183 243V273M206 243V272M230 242V273M256 238V273M283 237V271M312 236V268M340 234V267M369 233V266M400 232V265M431 232V264M463 230V263M497 227V262M526 224V261M559 222V260M595 224V256M632 221V254M668 220L677 253" fill="none" stroke="#f7eed3" stroke-width="6"/>
+    <g fill="#f7eed3" stroke="#15383e" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M132 235L157 221 208 218 219 204 385 196 395 193H466V205H471V215" fill="none"/>
+      <path d="M146 229V237M163 220V234M179 219V233M197 218V231M218 207V226M235 205V222M254 202V218M275 201V216M297 199V215M390 197V218M410 194V216M429 193V214M449 193V213"/>
+    </g>
+    <use href="#ferry-lifeboat" transform="translate(185 224) rotate(-3) scale(.77)"/>
+    <use href="#ferry-lifeboat" transform="translate(278 219) rotate(-3) scale(.87)"/>
+    <use href="#ferry-lifeboat" transform="translate(378 213) rotate(-3) scale(.91)"/>
+    <path d="M109 267L652 243 713 241 758 284 749 321 129 338Z" fill="#f7eed3"/>
+    <path d="M100 267L707 239 728 244 520 254 104 274Z" fill="#0e353c"/>
+    <path d="M112 275L559 253 729 246 737 253 550 260 124 282Z" fill="#e05235"/>
+    <path d="M144 285L471 269 719 257 740 275 683 277 495 293 156 301Z" fill="#bcb495"/>
+    <path d="M134 284L211 280V311H134ZM228 279L288 276V303H228ZM481 269L493 268V302H481ZM505 268L518 267V302H505ZM530 266L544 265V302H530ZM555 265L569 264V301H555ZM581 263L594 262V299H581ZM604 262L619 261V297H604ZM636 261L660 259V292H636ZM671 258L693 257V290H671ZM702 257L721 256 735 279 702 280Z" fill="#1d4648"/>
+    <path d="M148 276V314M175 275V314M202 277V311M242 277V311M274 274V305" stroke="#f7eed3" stroke-width="5"/>
+    <path d="M308 302L385 265M368 301L444 263M322 296H381M334 290H395M346 284H407M359 278H418M372 272H431" stroke="#114044" stroke-width="3" fill="none"/>
+    <use href="#ferry-ring" transform="translate(216 296) scale(.74)"/>
+    <use href="#ferry-ring" transform="translate(455 286) scale(.94)"/>
+    <path d="M83 311L351 300 620 288 770 270 888 250 900 252Q865 297 850 342L839 376Q824 404 791 417L750 427 273 408Q210 404 154 386L125 374 111 359Z" fill="url(#ferry-hull)"/>
+    <path d="M823 265L899 252Q871 284 853 333L840 375Q818 415 753 425L638 422Q735 404 764 360Z" fill="#102f35"/>
+    <path d="M87 312L166 308 254 390 148 380 110 357Z" fill="#092c34" opacity=".72"/>
+    <path d="M81 310L586 285 725 273 887 248 901 251 895 259 820 271 724 283 580 296 85 317Z" fill="#fff1d2"/>
+    <path d="M84 316L575 295 728 281 893 259 887 268 730 291 575 302 88 323Z" fill="#df4c30"/>
+    <path d="M95 331L583 312 731 301 882 276 880 279 731 304 582 315 97 334Z" fill="#e5b651"/>
+    <path d="M115 362Q262 386 588 377L747 371 845 354 838 378Q820 411 762 429L304 414Q183 404 135 377Z" fill="#e05235"/>
+    <path d="M240 390Q461 402 744 387L836 369 813 405 762 432 273 413Z" fill="#ad382c"/>
+    <path d="M246 387Q456 397 743 382L840 364" stroke="#f8c857" stroke-width="4" fill="none"/>
+    <path d="M870 285Q819 367 744 376L777 341Z" fill="#2b5b59"/>
+    <path d="M222 364L422 357 294 366ZM512 357L729 341 691 352ZM426 367L609 361 543 369Z" fill="#307979"/>
+    <g>
+      <use href="#ferry-hole" transform="translate(158 344) scale(.66)"/>
+      <use href="#ferry-hole" transform="translate(180 343) scale(.7)"/>
+      <use href="#ferry-hole" transform="translate(203 342) scale(.72)"/>
+      <use href="#ferry-hole" transform="translate(227 341) scale(.75)"/>
+      <use href="#ferry-hole" transform="translate(252 340) scale(.79)"/>
+      <use href="#ferry-hole" transform="translate(278 339) scale(.82)"/>
+      <use href="#ferry-hole" transform="translate(305 338) scale(.85)"/>
+      <use href="#ferry-hole" transform="translate(333 337) scale(.88)"/>
+      <use href="#ferry-hole" transform="translate(362 336) scale(.9)"/>
+      <use href="#ferry-hole" transform="translate(392 335) scale(.92)"/>
+      <use href="#ferry-hole" transform="translate(423 334) scale(.96)"/>
+      <use href="#ferry-hole" transform="translate(455 333)"/>
+      <use href="#ferry-hole" transform="translate(488 332)"/>
+      <use href="#ferry-hole" transform="translate(522 330)"/>
+      <use href="#ferry-hole" transform="translate(557 329)"/>
+      <use href="#ferry-hole" transform="translate(593 327)"/>
+      <use href="#ferry-hole" transform="translate(630 324)"/>
+      <use href="#ferry-hole" transform="translate(668 321)"/>
+      <use href="#ferry-hole" transform="translate(707 318)"/>
+      <use href="#ferry-hole" transform="translate(747 313)"/>
+    </g>
+    <g fill="none" stroke="#c6d4ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="807" cy="308" r="4.7"/>
+      <path d="M805 313L795 340M794 320L811 325M785 324Q783 349 814 337M784 324L791 328M814 337L812 331"/>
+    </g>
+    <g fill="none" stroke="#122f35" stroke-width="2.5">
+      <path d="M94 312V297L136 295M728 251L777 254 882 236V251M756 253V271M775 254V270M799 250V266M825 246V260M850 242V255"/>
+      <path d="M95 304L135 303M757 264L887 244" stroke-width="1.8"/>
+    </g>
+    <g id="ferry-wash">
+      <path d="M-65 396L24 385 64 392 111 376 144 383 196 375 177 386 237 386 214 393 311 403 466 414 580 405 692 411 756 397 753 404 787 392 809 376 830 370 869 371 850 380 887 381 845 397 858 406 753 436 361 424 239 417 98 419 172 410 81 402 17 404Z" fill="#f8efd1"/>
+      <path d="M-66 404L23 398 72 402 103 396 192 402 124 406 261 409 352 411 470 423 601 418 738 423 783 408 830 389 806 390 822 381 850 376 840 390 872 387 846 402 884 401 866 411 773 435H314L169 418 34 418Z" fill="#79b5a8"/>
+      <path d="M62 381L102 374 121 376 96 378 81 384ZM21 376L49 374 62 377 53 380ZM795 377L814 366 827 365 818 369ZM834 365L851 358 857 359 846 364ZM857 370L873 364 888 363 881 367Z" fill="#f7eed3"/>
+    </g>
+  </g>
+  <g id="ferry-foam">
+    <path d="M-142 426L-16 410 127 416 216 414 305 431 390 419 537 431 602 423 709 427 756 418 843 421 910 393 1036 389 1110 399V550H-142Z" fill="#145e60"/>
+    <path d="M-117 419L31 413 112 417 85 421 22 420-56 428ZM166 419L286 422 359 441 221 431 227 427 172 428ZM367 430L482 438 539 427 508 438 573 438 512 445ZM620 435L704 430 733 431 756 423 849 423 819 427 764 429 743 439ZM846 415L911 395 1016 388 1120 394 999 394 951 403 936 400Z" fill="#88c4b8"/>
+    <path d="M-110 447L-10 433 102 451 206 433 302 448 379 447 459 469 551 448 588 453 701 454 758 441 864 451 941 432 1083 429 1105 462 1036 453 1006 470 888 459 764 473 676 463 579 488 434 480 357 468 288 473 213 455 138 469 23 456Z" fill="#328184"/>
+    <path d="M-42 439L115 446 54 450 6 446ZM95 455L182 437 237 438 211 445 177 444 136 455ZM351 444L395 451 443 454 407 458 383 452ZM542 448L603 441 675 445 601 447 563 452ZM728 455L757 444 811 443 780 447 762 450ZM910 427L1021 421 951 432 918 431 886 436Z" fill="#ffdea1"/>
+    <path d="M-119 483L-5 460 122 484 162 481 196 484 267 465 349 484 445 481 575 504 683 477 725 486 800 474 922 478 998 450 1092 472 1125 547H-119Z" fill="#103e45"/>
+    <path d="M-74 485L-6 468 37 472 75 486 5 479 16 487ZM155 497L260 473 311 480 257 479 231 494ZM288 499L428 491 506 512 409 501 378 511ZM587 500L685 484 720 495 679 492 653 504ZM731 497L805 479 896 485 842 489 803 485ZM886 505L959 468 1004 462 981 472 960 476Z" fill="#32797b"/>
+    <path d="M-63 487L36 495 102 490 76 501 29 505ZM205 506L304 497 238 509ZM533 513L633 499 607 507 559 516ZM787 497L839 487 861 491 835 492ZM907 473L969 449 1068 443 966 456Z" fill="#f0be65"/>
+  </g>
+  <rect width="1000" height="520" fill="url(#ferry-ink)" opacity=".18" pointer-events="none"/>
+</svg>

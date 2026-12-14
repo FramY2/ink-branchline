@@ -1,0 +1,57 @@
+{
+  "name": "ink-branchline",
+  "version": "0.1.0",
+  "description": "Compare a restored Ink choice with a fresh playthrough after a story update.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "ink-branchline": "./bin/ink-branchline.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/compare.d.ts",
+      "import": "./src/compare.js"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/",
+    "action.yml",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-concurrency=2 \"test/*.test.js\"",
+    "demo": "node bin/ink-branchline.mjs examples/before.ink examples/fixed.ink --watch destination",
+    "e2e": "node scripts/browser-test.mjs",
+    "check": "npm run build && npm test && npm run e2e",
+    "check:public": "node scripts/check-public.mjs",
+    "kit": "npm run build && node scripts/kit.mjs"
+  },
+  "keywords": [
+    "ink",
+    "inkle",
+    "inkjs",
+    "interactive-fiction",
+    "save-games",
+    "regression-testing"
+  ],
+  "dependencies": {
+    "inkjs": "2.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.2.9",
+    "axe-core": "4.11.0",
+    "esbuild": "0.27.4",
+    "playwright": "1.63.0",
+    "fflate": "0.8.2"
+  }
+}

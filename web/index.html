@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ink Branchline · Test old saves after a story update</title>
+  <link rel="icon" href="<!-- MARK -->">
+  <!-- STYLE -->
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="rail" viewBox="0 0 24 24"><rect x="5" y="2.8" width="14" height="15" rx="3"/><path d="M5 11h14M12 4v7M8 14.5h.2M15.8 14.5h.2M9 18l-3.5 4M15 18l3.5 4M8 20h8"/></symbol>
+  <symbol id="boat" viewBox="0 0 24 24"><path d="m3 13 9-3 9 3-3 6M3 13l3 6m0-7V6h12v6M10 6V3h4v3M12 10v5M2 20q2.5 2 5 0 2.5 2 5 0 2.5 2 5 0 2.5 2 5 0"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M7 4v16m0-16L3 8m4-4 4 4m6 12V4m0 16 4-4m-4 4-4-4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6m0 3v.2"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v2M3 19l3-9h16l-3 10H4Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a9 9 0 1 1 1.6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+</svg>
+<header><div class="shell mast">
+  <a class="brand" href="#demo"><img id="logo" alt="" width="42" height="42">Ink Branchline</a>
+  <nav aria-label="Workspace" id="nav">
+    <a href="#demo" id="demo-tab" aria-current="page" data-t="demo">Story demo</a>
+    <a href="#compare" id="compare-tab" data-t="compare">Check your story</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true" lang="en">EN</button><button data-lang="it" aria-pressed="false" lang="it">IT</button></div>
+</div></header>
+<main class="shell">
+<noscript>Enable JavaScript to run the local Ink engine. / Attiva JavaScript per eseguire il motore Ink locale.</noscript>
+<section id="demo-page" aria-labelledby="demo-title">
+  <div class="intro">
+    <div><div class="eyebrow"><span class="lights"></span><span data-t="eyebrow">Ink save compatibility</span></div>
+      <h1 id="demo-title" tabindex="-1"><span data-t="same">Same choice.</span> <em id="headline">Two endings.</em></h1>
+      <p class="lead" id="subtitle"></p>
+    </div>
+    <a href="#compare" class="button primary wide"><span data-t="compare">Check your story</span><svg class="icon"><use href="#next"/></svg></a>
+  </div>
+  <div class="toolbar">
+    <div class="control"><span class="small" id="pick-label" data-t="choose">Choose a ticket</span>
+      <div class="seg" role="group" aria-labelledby="pick-label">
+        <button id="take-train" data-key="train" aria-pressed="true"><svg class="icon"><use href="#rail"/></svg><span data-t="train">Take the train</span></button>
+        <button id="take-ferry" data-key="ferry" aria-pressed="false"><svg class="icon"><use href="#boat"/></svg><span data-t="ferry">Take the ferry</span></button>
+      </div>
+    </div>
+    <button class="text-btn" id="open-order" aria-expanded="false" aria-controls="order-view"><svg class="icon"><use href="#swap"/></svg><span id="order-label"></span><svg class="icon little"><use href="#arrow"/></svg></button>
+  </div>
+  <div id="order-view" class="orders" hidden><div><h2 data-t="oldOrder">Before the update</h2><ol id="old-order"></ol></div><div><h2 data-t="newOrder">After the update</h2><ol id="new-order"></ol></div><p data-t="explainOrder"></p></div>
+  <div id="ticket-pair" class="pair" aria-busy="true">
+    <article class="ticket" id="fresh">
+      <div class="ticket-top"><span><i></i><b data-t="fresh">Fresh start</b></span><code></code></div>
+      <img class="view" alt="" width="1000" height="520">
+      <div class="stub"><h2></h2><span class="value"></span></div>
+    </article>
+    <article class="ticket" id="restored">
+      <div class="ticket-top"><span><i></i><b data-t="restored">Restored save</b></span><code></code></div>
+      <img class="view" alt="" width="1000" height="520">
+      <div class="stub"><h2></h2><span class="value"></span></div>
+    </article>
+  </div>
+  <div class="outcome" id="demo-result"><div class="sum"><svg class="icon"><use id="result-icon" href="#issue"/></svg><div role="status"><h2 id="decision"></h2><p id="diagnosis"></p></div></div>
+    <button class="primary" id="fix"><svg class="icon"><use href="#restart"/></svg><span id="fix-text"></span></button>
+  </div>
+  <div class="under">
+    <details><summary data-t="inspect">See the Ink paths</summary><div id="paths"></div></details>
+    <button id="inspect-demo" class="text-btn"><span data-t="editDemo">Open example in checker</span><svg class="icon little"><use href="#next"/></svg></button>
+  </div>
+</section>
+<section id="compare-page" aria-labelledby="check-title" hidden>
+  <div class="intro compact">
+    <div><div class="eyebrow"><span class="lights"></span><span data-t="tool">Local comparison</span></div><h1 id="check-title" tabindex="-1" data-t="testTitle">Will your old saves work?</h1>
+      <p class="lead" data-t="uploadHint"></p></div>
+    <div class="examples">
+      <button class="secondary wide" id="load-example" data-t="load">Load example</button>
+      <button class="text-btn" id="load-delayed" data-t="delayed">Try the second click</button>
+    </div>
+  </div>
+  <form id="form">
+    <div class="inputs">
+      <article class="source" data-side="before">
+        <div class="input-head"><label for="before" data-t="old">Previous story</label><button type="button" class="text-btn browse"><svg class="icon"><use href="#folder"/></svg><span data-t="file">Open file</span></button></div>
+        <input type="file" id="before-file" accept=".ink,.json" hidden>
+        <textarea id="before" spellcheck="false" autocapitalize="off" autocomplete="off" required></textarea>
+        <div class="source-info"><span id="before-info"></span><button type="button" class="text-btn clear" data-t="clear">Clear</button></div>
+      </article>
+      <article class="source" data-side="after">
+        <div class="input-head"><label for="after" data-t="new">Updated story</label><button type="button" class="text-btn browse"><svg class="icon"><use href="#folder"/></svg><span data-t="file">Open file</span></button></div>
+        <input type="file" id="after-file" accept=".ink,.json" hidden>
+        <textarea id="after" spellcheck="false" autocapitalize="off" autocomplete="off" required></textarea>
+        <div class="source-info"><span id="after-info"></span><button type="button" class="text-btn clear" data-t="clear">Clear</button></div>
+      </article>
+    </div>
+    <div class="settings">
+      <div class="field"><label for="watch" data-t="watch">Watch variables (optional)</label>
+      <input id="watch" type="text" placeholder="destination, score" autocomplete="off" spellcheck="false" aria-describedby="hint-watch">
+      <small id="hint-watch" data-t="watchHint"></small></div>
+      <details class="settings-extra" id="advanced">
+        <summary data-t="advanced">Saved state, route and limits</summary>
+        <div class="fields">
+          <div class="field"><label for="route" data-t="via">Route to a menu</label>
+          <textarea id="route" rows="2" placeholder="#id:station" spellcheck="false" aria-describedby="hint-route"></textarea>
+          <small id="hint-route" data-t="viaHint"></small></div>
+          <div class="field"><label for="save-file" data-t="save">Old save (optional)</label>
+            <div class="save-line"><button type="button" id="choose-save" class="secondary" data-t="loadState">Load state JSON</button>
+              <input id="save-file" type="file" accept=".json,.inksave,.save" hidden>
+              <button type="button" class="text-btn" id="remove-save" hidden data-t="remove">Remove</button></div>
+            <small id="save-caption"></small>
+          </div>
+          <div class="field"><label for="depth" data-t="depth">Save depth</label><input id="depth" type="number" min="0" max="12" required value="2" aria-describedby="depth-note"><small id="depth-note" data-t="depthHint"></small></div>
+          <div class="field"><label for="follow" data-t="follow">Extra clicks</label><input id="follow" type="number" min="0" max="6" required value="0" aria-describedby="follow-note"><small id="follow-note" data-t="followHint"></small></div>
+          <div class="field"><label for="budget" data-t="budget">Check limit</label><input id="budget" type="number" min="1" max="1000" required value="40" aria-describedby="budget-note"><small id="budget-note" data-t="budgetHint"></small></div>
+        </div>
+        <button class="text-btn" type="button" id="save-test"><svg class="icon"><use href="#down"/></svg><span data-t="capture">Create a test save from the previous story</span></button>
+      </details>
+    </div>
+    <div class="actions">
+      <button id="run" type="submit" class="primary"><span data-t="run">Compare saves</span><svg class="icon"><use href="#next"/></svg></button>
+      <button type="button" id="cancel" class="secondary" data-t="cancel" hidden>Cancel</button>
+      <button type="button" id="reset-all" class="text-btn" data-t="reset">Reset</button>
+      <span class="local"><svg class="icon"><use href="#lock"/></svg><span data-t="privacy"></span></span>
+    </div>
+  </form>
+  <div id="feedback" role="status" hidden></div>
+  <section class="results" id="results" aria-labelledby="report-heading" hidden>
+    <div class="report-header"><h2 id="report-heading" tabindex="-1"></h2><button id="export" class="secondary"><svg class="icon"><use href="#down"/></svg><span data-t="export">Export JSON</span></button></div>
+    <p id="counts"></p><div id="notices"></div>
+    <div class="filters" id="filters" role="group" aria-label="Status filter"></div>
+    <div id="checks"></div>
+    <button id="more" class="secondary" data-t="more" hidden>Show more</button>
+  </section>
+</section>
+</main>
+<footer class="shell">
+  <div class="base"><span>Ink Branchline&nbsp; <span class="edition">0.1.0</span></span>
+  <button id="about" class="text-btn"><svg class="icon little"><use href="#circle"/></svg><span data-t="about">How it works</span></button></div>
+</footer>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="dialog-top"><h2 id="guide-title" data-t="about"></h2><button id="close" class="secondary" data-t="close">Close</button></div>
+  <p data-t="guideA"></p><p data-t="guideB"></p><p data-t="guideC"></p><p data-t="guideD"></p>
+  <details><summary data-t="license">Credits and licenses</summary><pre id="licenses"></pre></details>
+</dialog>
+<!-- EMBED -->
+<!-- APP -->
+</body></html>

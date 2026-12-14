@@ -1,0 +1,46 @@
+name: Check Ink Branchline
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium firefox
+      - run: npm run check
+      - run: npm run kit
+      - name: Compare the corrected fixture
+        uses: ./
+        id: corrected
+        with:
+          before: examples/before.ink
+          after: examples/fixed.ink
+          watch: destination
+      - name: Confirm that a second click exposes the regression
+        uses: ./
+        id: delayed
+        continue-on-error: true
+        with:
+          before: examples/delayed-before.ink
+          after: examples/delayed-after.ink
+          depth: '0'
+          follow: '1'
+      - name: Verify the two reported outcomes
+        env:
+          FIXED: ${{ steps.corrected.outputs.status }}
+          DELAYED: ${{ steps.delayed.outputs.status }}
+          DELAYED_CODE: ${{ steps.delayed.outputs.exit-code }}
+        run: |
+          test "$FIXED" = "match"
+          test "$DELAYED" = "diverged"
+          test "$DELAYED_CODE" = "1"

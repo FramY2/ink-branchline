@@ -1,0 +1,99 @@
+name: Ink Branchline
+description: Compare a restored Ink choice with a fresh playthrough after a story update.
+inputs:
+  before:
+    description: Previous .ink story or compiled JSON in the workspace.
+    required: true
+  after:
+    description: Updated .ink story or compiled JSON in the workspace.
+    required: true
+  watch:
+    description: One Ink global per line. Leave empty to compare prose and next choices.
+    required: false
+    default: ''
+  via:
+    description: 'One exact choice label or #id:tag per line to reach a specific menu.'
+    required: false
+    default: ''
+  save:
+    description: Optional raw inkjs state captured at the selected menu.
+    required: false
+    default: ''
+  depth:
+    description: Checkpoint depth from 0 to 12. Defaults to 2. Omit with via or save.
+    required: false
+    default: ''
+  follow:
+    description: Additional choices after each restored click, from 0 to 6.
+    required: false
+    default: '0'
+  max-checks:
+    description: Maximum number of actions to compare, from 1 to 1000.
+    required: false
+    default: '40'
+  timeout-ms:
+    description: Comparison deadline in milliseconds, from 1 to 120000.
+    required: false
+    default: '15000'
+outputs:
+  status:
+    description: 'Comparison outcome: match, diverged, review or error.'
+    value: ${{ steps.compare.outputs.status }}
+  exit-code:
+    description: Branchline exit code, from 0 to 3.
+    value: ${{ steps.compare.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - name: Check Ink saves
+      id: compare
+      shell: bash
+      env:
+        BRANCHLINE_SOURCE: ${{ github.action_path }}
+        BRANCHLINE_TEMP: ${{ runner.temp }}
+        BEFORE_FILE: ${{ inputs.before }}
+        AFTER_FILE: ${{ inputs.after }}
+        WATCH_NAMES: ${{ inputs.watch }}
+        VIA_LABELS: ${{ inputs.via }}
+        SAVE_FILE: ${{ inputs.save }}
+        SEARCH_DEPTH: ${{ inputs.depth }}
+        FOLLOW_STEPS: ${{ inputs.follow }}
+        MAX_CHECKS: ${{ inputs.max-checks }}
+        TIMEOUT_MS: ${{ inputs.timeout-ms }}
+      run: |
+        set -euo pipefail
+        runtime="$(node --input-type=commonjs <<'NODE'
+        const { cpSync, mkdtempSync } = require('node:fs');
+        const { join } = require('node:path');
+        const dir = mkdtempSync(join(process.env.BRANCHLINE_TEMP, 'ink-branchline-'));
+        for (const name of ['package.json', 'package-lock.json', 'bin', 'src']) {
+          cpSync(join(process.env.BRANCHLINE_SOURCE, name), join(dir, name), { recursive: true });
+        }
+        process.stdout.write(dir);
+        NODE
+        )"
+        (cd -- "$runtime" && npm ci --ignore-scripts --omit=dev --no-audit --no-fund)
+
+        flags=("--max-checks=$MAX_CHECKS" "--timeout-ms=$TIMEOUT_MS")
+        if [[ -n "$SAVE_FILE" ]]; then flags+=("--save=$SAVE_FILE"); fi
+        if [[ -n "$SEARCH_DEPTH" ]]; then flags+=("--depth=$SEARCH_DEPTH"); fi
+        if [[ -n "${FOLLOW_STEPS:-}" ]]; then flags+=("--follow=$FOLLOW_STEPS"); fi
+        while IFS= read -r entry; do
+          entry="${entry%$'\r'}"
+          if [[ -n "$entry" ]]; then flags+=("--watch=$entry"); fi
+        done <<< "$WATCH_NAMES"
+        while IFS= read -r entry; do
+          entry="${entry%$'\r'}"
+          if [[ -n "$entry" ]]; then flags+=("--via=$entry"); fi
+        done <<< "$VIA_LABELS"
+
+        code=0
+        node "$runtime/bin/ink-branchline.mjs" "${flags[@]}" -- "$BEFORE_FILE" "$AFTER_FILE" || code=$?
+        case "$code" in
+          0) status=match ;;
+          1) status=diverged ;;
+          2) status=review ;;
+          *) status=error; code=3 ;;
+        esac
+        printf 'status=%s\nexit-code=%s\n' "$status" "$code" >> "$GITHUB_OUTPUT"
+        exit "$code"

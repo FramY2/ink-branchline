@@ -1,0 +1,60 @@
+# What the checker proves
+
+Branchline asks a small question about two builds. Given the same intended action, does **the updated story** respond the same way when run from the beginning and when resumed from old state?
+
+[Ink documents the state API](https://github.com/inkle/ink/blob/master/Documentation/RunningYourInk.md#saving-and-loading). The [Inky discussion on edited source and saved state](https://github.com/inkle/inky/issues/253) describes why restoring internal references across revisions can be difficult. A successful load on its own tells us little about the next click.
+
+## The small reproduction
+
+In [before.ink](../examples/before.ink), the first menu places the train before the ferry. The saved train choice contains a label, a tag and a runtime destination. [after.ink](../examples/after.ink) swaps the branches. Both stories compile.
+
+| Step | Fresh run of the update | Restore from the previous release |
+| --- | --- | --- |
+| Locate the train | Option 2 | Option 1 |
+| Target in this example | `station.0.c-1` | `station.0.c-0` |
+| Value of `destination` | `train` | `ferry` |
+
+[fixed.ink](../examples/fixed.ink) keeps the revised prose and the original order of these choices. Both actions now agree in this fixture. Restoring order is one authoring decision for this example. Other edits can change compiled paths or prior state in different ways. A stable `#id:` tag identifies an action to Branchline without changing how Ink loads a saved target.
+
+The [delayed example](../examples/delayed-after.ink) makes both first actions print identical text. A variable records the route. Generating new saves at a deeper checkpoint tests players who saved there. Continuing from the original save with `--follow 1` instead tests a player who saved earlier, updated and clicked twice. The latter exposes the difference on **Board**.
+
+## An independent public story
+
+The optional integration script fetches the public `examples/showcase/story.ink` from three specific revisions of [Atrament Web UI](https://github.com/technix/atrament-web-ui). Each file must match its SHA-256 digest before compilation. Only the Ink sources are read. The check runs locally with the pinned inkjs dependency. It neither launches the Atrament application nor imports a player's data.
+
+- [Revision A · 13ed13d](https://github.com/technix/atrament-web-ui/blob/13ed13d67f1d2bbfc0604789bb1e47b53b3b235e/examples/showcase/story.ink)
+- [Revision B · a9e5454](https://github.com/technix/atrament-web-ui/blob/a9e5454d271277c1ed87bb7dd5606d55e984227a/examples/showcase/story.ink)
+- [Revision C · 9c6c9d6](https://github.com/technix/atrament-web-ui/blob/9c6c9d653d2a1584b624d4e8a440991557e271d1/examples/showcase/story.ink)
+
+For each pair the script saves the opening menu of the first revision, loads it into the second and follows **Markup**. It then checks the exact text and ordered next choices against a separately started run of the second revision.
+
+| Saved on | Loaded on | Fresh position of Markup | Saved position | Restored output agrees with |
+| --- | --- | ---: | ---: | --- |
+| A | A | 2 | 2 | Markup |
+| A | B | 3 | 2 | Choices |
+| B | C | 3 | 3 | Markup |
+| A | C | 3 | 2 | Choices |
+| C | C | 3 | 3 | Markup |
+
+Run `npm run check:public` from the repository root with internet access. [The script](../scripts/check-public.mjs) asserts these five outcomes and writes `dist/verified-revisions.json`. The two changed outputs demonstrate the scenario in inkjs. Whether a host game would even allow an old save to load depends on its own update strategy. These results are not a defect report against Atrament.
+
+## Scope and limits
+
+- Each generated checkpoint starts with a fixed seed of 42. A supplied save uses its recorded story seed. A story may consume randomness and then call `SEED_RANDOM`. The stored seed may no longer recreate the original route. Review a mismatched checkpoint in the authoring environment.
+- A real save can contain different inventory or prior decisions even at a familiar menu. If outputs disagree, Branchline also tries the same comparison on the previous build. Fields differing there appear under `preexisting`. If all observed differences already existed, the result requires review. This compares observed fields and cannot prove the cause of an individual value.
+- Comparison stops at the selected depth and lookahead. Check-budget exhaustion is flagged. One difference can be reported alongside unfinished work. Inspect `summary.truncated`, `scope.atBoundary` and `notices` even when looking for just one regression.
+- Output mode compares trimmed text with normalized line endings and the next ordered labels. Tags, host effects, hidden inventory and unsampled future outcomes can still differ. Watch critical globals or use a longer follow-up path.
+- The accepted raw state header range is 8 through 10. The included generated fixture and automated checks use inkjs save version 10. Earlier formats and state generated by other runtimes need independent verification. Only a single default flow at a visible choice is supported.
+- Reports omit raw save JSON. The story output, labels and watched variables can still include private material. Use disposable fixtures for public reports.
+
+## Related tools
+
+| Tool | Where it fits |
+| --- | --- |
+| [inkjs](https://github.com/y-lohse/inkjs) | Provides the compiler and runtime used to run both paths. |
+| [Ink Player Window](https://github.com/inkle/ink-unity-integration/blob/master/Documentation/InkPlayerWindow.md) | Plays, inspects, saves and reloads a story in Unity. Useful for investigating an individual run. |
+| [Inkcheck](https://github.com/chaoz23/inkcheck) | Explores a story, checks branches and can replay witnesses for regression tests. |
+| [InkBench longitudinal benchmark](https://github.com/chaoz23/inkbench/blob/main/docs/longitudinal-benchmark.md) | Carries recipes for replay across revisions. It explicitly keeps raw saves within one revision. |
+| [Save-Safe Update Checker](https://moarinteractive.itch.io/save-safe-update-checker) | Examines changes to Ren’Py projects, a different story engine. |
+
+The focus here is the **raw checkpoint crossing a version boundary**, with an independent fresh run of the same updated story as the comparison. The table covers documented workflows. It cannot rule out other projects or private tools with similar behavior.
