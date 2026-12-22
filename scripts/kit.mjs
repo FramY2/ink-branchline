@@ -43,6 +43,7 @@ const source = [
   'scripts/kit.mjs',
   'scripts/browser-test.mjs',
   'scripts/check-public.mjs',
+  'tests/action.sh',
   'test/cli.test.js',
   'test/engine.test.js',
   'test/identity.test.js',
