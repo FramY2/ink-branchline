@@ -141,6 +141,8 @@ with:
   timeout-ms: '15000'
 ~~~
 
-The action copies its own runtime sources and lockfile to a new directory under the runner's temporary directory. It installs production dependencies there with npm ci, lifecycle scripts disabled. The checkout's node_modules directory is untouched. The comparison runs in the workspace. The action reports **status** and **exit-code** as step outputs when the CLI runs, then propagates the comparison exit code. Nonzero codes fail the step by default. A setup failure can stop the job before the CLI produces outputs.
+The action copies its own runtime sources and lockfile to a new directory under the runner's temporary directory. It installs production dependencies there with npm ci, lifecycle scripts disabled. The checkout's node_modules directory is untouched. The comparison runs in the workspace. The action reports **status** and **exit-code** as step outputs, then propagates the comparison exit code. Nonzero codes fail the step by default.
+
+In releases after v0.1.0, a setup failure such as a failed npm ci also reports **status** as `error` and **exit-code** as `3`. The **phase** output is `setup` when the action stopped before the CLI and `comparison` once the CLI was invoked. In v0.1.0, a setup failure ends the step without outputs.
 
 See [GitHub's composite action guide](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action), [action metadata](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax) and [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/).
